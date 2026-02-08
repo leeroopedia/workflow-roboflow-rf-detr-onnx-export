@@ -1,0 +1,44 @@
+# RF-DETR ONNX Export Configuration
+# -----------------------------------
+# Adjust these parameters for your export needs.
+
+# Model settings
+model:
+  # Model size variant: nano, small, medium, base, large
+  size: "base"
+  # Path to trained weights (use null for default pretrained COCO weights)
+  weights: null
+  # Number of object classes (90 for COCO pretrained)
+  num_classes: 90
+
+# Export settings
+export:
+  # Output directory for ONNX files
+  output_dir: "output"
+  # ONNX opset version (17 recommended)
+  opset_version: 17
+  # Whether to print verbose export logs
+  verbose: true
+  # Batch size for the exported model
+  batch_size: 1
+  # Custom input shape [height, width] - null uses model default
+  # Must be divisible by 14 (patch size constraint)
+  input_shape: null
+  # Export only the backbone feature extractor
+  backbone_only: false
+
+# Simplification settings
+simplify:
+  # Enable ONNX graph simplification after export
+  enabled: false
+  # Overwrite existing simplified file
+  force: false
+
+# Validation settings
+validation:
+  # Run ONNX Runtime validation after export
+  enabled: true
+  # Path to a test image (null uses a random dummy image)
+  test_image: null
+  # Confidence threshold for displaying detections
+  confidence_threshold: 0.5
